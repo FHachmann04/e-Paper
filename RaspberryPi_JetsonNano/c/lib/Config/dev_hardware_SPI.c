@@ -353,7 +353,7 @@ int DEV_HARDWARE_SPI_Transfer(uint8_t *buf, uint32_t len)
 {
     tr.len = len;
     tr.tx_buf =  (unsigned long)buf;
-    tr.rx_buf =  (unsigned long)buf;
+    tr.rx_buf =  0;  // discard received bytes (e-paper is write-only; rx overwrote tx buffer)
     
     //ioctl Operation, transmission of data
     if (ioctl(hardware_SPI.fd, SPI_IOC_MESSAGE(1), &tr)  < 1 ){  
